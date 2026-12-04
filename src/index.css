@@ -1,0 +1,186 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Sarabun:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Sarabun", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", "Sarabun", sans-serif;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: #f8fafc;
+  color: #1e293b;
+}
+
+/* Print Friendly Styles */
+@media print {
+  body {
+    background-color: #ffffff !important;
+    color: #000000 !important;
+    font-size: 11pt !important;
+  }
+
+  /* Hide everything except the modal */
+  body * {
+    visibility: hidden;
+  }
+
+  /* Make modal container and its contents visible */
+  .print-modal-overlay,
+  .print-modal-container,
+  .print-modal-container * {
+    visibility: visible;
+  }
+
+  /* Reset positioning for the printable area */
+  .print-modal-overlay {
+    position: absolute !important;
+    left: 0 !important;
+    top: 0 !important;
+    width: 100% !important;
+    height: auto !important;
+    background: transparent !important;
+    backdrop-filter: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    overflow: visible !important;
+    display: block !important;
+  }
+
+  .print-modal-container {
+    position: absolute !important;
+    left: 0 !important;
+    top: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    max-height: none !important;
+    border: none !important;
+    box-shadow: none !important;
+    background-color: #ffffff !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    overflow: visible !important;
+  }
+
+  /* Force scrollable containers to expand completely */
+  .overflow-y-auto {
+    overflow: visible !important;
+    max-height: none !important;
+    height: auto !important;
+  }
+
+  /* Hide buttons and interactive items */
+  .no-print,
+  #close-modal-btn,
+  #print-report-btn {
+    display: none !important;
+  }
+
+  /* Force backgrounds to show up on print */
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* Adjust spacing for high precision printing */
+  .p-4 {
+    padding: 12px !important;
+  }
+
+  .shadow-lg, .shadow-md {
+    box-shadow: none !important;
+  }
+
+  .border {
+    border-color: #cbd5e1 !important;
+  }
+
+  /* Classroom Print Rules */
+  .print-classroom-active {
+    visibility: visible !important;
+  }
+
+  .print-classroom-active .print-classroom-container,
+  .print-classroom-active .print-classroom-container * {
+    visibility: visible !important;
+  }
+
+  .print-classroom-container {
+    position: absolute !important;
+    left: 0 !important;
+    top: 0 !important;
+    width: 100% !important;
+    height: auto !important;
+    background-color: #ffffff !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    overflow: visible !important;
+  }
+
+  /* When printing classroom, hide the student modal completely to prevent overlap or page overflow */
+  .print-classroom-active .print-modal-overlay,
+  .print-classroom-active .print-modal-container {
+    display: none !important;
+    visibility: hidden !important;
+  }
+
+  /* Ranking Print Rules */
+  .print-ranking-active {
+    visibility: visible !important;
+  }
+
+  .print-ranking-active .print-ranking-container,
+  .print-ranking-active .print-ranking-container * {
+    visibility: visible !important;
+  }
+
+  .print-ranking-container {
+    position: absolute !important;
+    left: 0 !important;
+    top: 0 !important;
+    width: 100% !important;
+    height: auto !important;
+    background-color: #ffffff !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    overflow: visible !important;
+  }
+
+  .print-ranking-active .print-modal-overlay,
+  .print-ranking-active .print-modal-container,
+  .print-ranking-active .print-classroom-container {
+    display: none !important;
+    visibility: hidden !important;
+  }
+
+  @page {
+    size: A4 portrait;
+    margin: 1.5cm;
+  }
+
+  .page-break-inside-avoid {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  table {
+    page-break-inside: auto;
+  }
+
+  tr {
+    page-break-inside: avoid;
+    page-break-after: auto;
+  }
+
+  thead {
+    display: table-header-group;
+  }
+
+  tfoot {
+    display: table-footer-group;
+  }
+}
+
